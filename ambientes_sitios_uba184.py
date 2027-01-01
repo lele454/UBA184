@@ -1,39 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-ambientes_sitios_uba184.py
 
-Duas coisas que faltam para o eixo ambiental do artigo:
-
-1. TABELA CRUZADA de genero por habitat, em especies e em genomas. Consulta
-   local, segundos, e precisa estar no suplemento de qualquer jeito.
-
-2. QUIMICA DOS SITIOS a partir dos metadados do BioSample no NCBI, com
-   temperatura, pH, salinidade, condutividade e profundidade quando houver.
-   Temos pH medido para as minas, vindo do artigo do Zheng, e NADA medido para
-   as fontes termais - o que e um buraco se o artigo for usar "extremo" como
-   eixo.
-
-A etapa 2 usa a rede. Ela e a ultima, guarda o que baixa em 21_ambientes/.cache/
-e, se falhar, o script diz o que falhou e entrega a etapa 1 assim mesmo.
-
-ENTRADAS
-    08_genomica/genome_features.tsv
-    10_arvore_final/final_tips.tsv
-
-SAIDAS em 21_ambientes/
-    colunas_disponiveis.txt     o que genome_features.tsv ja traz, campo a campo
-    genero_por_habitat.tsv      a tabela cruzada
-    sitios_biosample.tsv        um registro por genoma, com o que o NCBI der
-    resumo_por_habitat.tsv      temperatura e pH por grupo de habitat
-    ambientes_sitios_uba184.zip
-
-COMO RODAR
-    python3 ambientes_sitios_uba184.py             tudo
-    python3 ambientes_sitios_uba184.py --sem-rede  so a etapa 1
-    python3 ambientes_sitios_uba184.py --email voce@dominio   (o NCBI pede
-        um endereco para contato em uso automatizado; sem ele o script
-        continua, mas o NCBI pode limitar mais cedo)
 """
 
 import os, sys, csv, json, time, re, zipfile
