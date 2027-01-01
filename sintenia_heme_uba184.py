@@ -1,48 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-sintenia_heme_uba184.py  -  a via do heme e um locus?
-
-Vinte das 44 Lutacidiplasma fora de mina tem ZERO dos seis genes da via, e
-nao quatro ou cinco. Isso sugere uma delecao so, nao seis perdas
-independentes.  Se os seis genes forem contiguos, a frase do artigo deixa de
-ser "a via e mais comum nas minas" e passa a ser "um locus foi perdido nas
-linhagens fora da mina", que e muito mais forte.
-
-TRES PERGUNTAS
-  A. os seis genes ficam juntos nos genomas que os tem?
-  B. em que ordem, e ela e a mesma em todos?
-  C. nos genomas sem nenhum dos seis, os genes que ladeiam o bloco ficaram
-     vizinhos um do outro?  Se ficaram, o bloco foi excisado inteiro.
-
-O NULO
-  Nao uso lista de controle escrita a mao, que e onde eu erraria. O nulo sao
-  1000 conjuntos de seis KOs sorteados dos proprios dados, cada um casado em
-  prevalencia com um dos seis genes do heme. Assim a comparacao ja nasce
-  controlada para quao comum cada gene e, que e o que mais enviesa este tipo
-  de teste.
-
-  Ha ainda um controle positivo: os KOs da ATP sintase do tipo A/V,
-  encontrados pela definicao no catalogo e nao por ID decorado. O script
-  imprime quais achou, para voce conferir antes de acreditar no resto.
-
-A PARTE C E EXPLORATORIA
-  Em MAG, dois genes podem estar em contigs diferentes por quebra de montagem
-  e nao por biologia. O script so conta pares que caem no mesmo contig, e diz
-  em quantos genomas nao pode decidir. Se os flancos nao forem conservados,
-  ele diz isso em vez de inventar um resultado.
-
-ENTRADAS
-    08_genomica/protein_map.tsv, ko_hits.tsv.gz, ko_names.tsv,
-                genome_features.tsv
-    10_arvore_final/final_tips.tsv
-
-SAIDAS
-    23_sintenia_heme/
-
-COMO RODAR
-    python3 sintenia_heme_uba184.py
-"""
 
 import os, sys, csv, gzip, re, random
 from collections import defaultdict, Counter
