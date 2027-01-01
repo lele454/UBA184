@@ -1,44 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-figura1_arvore.py  -  Figura 1 do artigo
-
-Arvore filogenomica da ordem, colapsada em genero, com a composicao de habitat
-de cada genero ao lado e barra de escala. Rotulos em ingles, como o manuscrito.
-
-LAYOUT EM TRES COLUNAS
-  arvore | rotulos | barras de habitat
-  A coluna do meio e um eixo invisivel so para os nomes. Com isso o rotulo nao
-  invade o painel das barras nem estica a figura, que foi o que estragou a
-  primeira versao.
-
-  O nome proposto sai em italico por mathtext, dentro do MESMO objeto de texto
-  que o codigo do GTDB: na primeira versao eram dois textos, e a posicao do
-  segundo era calculada antes de o layout fechar, de modo que um escrevia por
-  cima do outro.
-
-  Genero de uma especie so nao vira cunha: a cunha degeneraria num risco
-  vertical. Fica o ramo terminal simples.
-
-HABITAT
-  Quatro classes nomeadas mais "outros", cada uma com preenchimento E hachura,
-  para a figura sobreviver em escala de cinza e a daltonismo. Largura da
-  divisao igual ao numero de especies, com grade fraca atras, porque as barras
-  ficam longe do eixo.
-
-SUPORTE
-  Circulo cheio no no do genero quando 100/100, vazio quando bem sustentado sem
-  ser 100/100, nada abaixo disso. Vem da arvore principal; a concordancia das
-  outras tres e assunto do texto e da legenda.
-
-SAIDAS
-    20_figuras/figura1_arvore.pdf               o entregavel, vetorial
-    20_figuras/.conferencia/figura1_arvore.png  copia de trabalho, so para olhar
-
-COMO RODAR
-    python3 figura1_arvore.py
-
-Precisa de matplotlib e numpy.
 """
 
 import os, sys, csv, re
