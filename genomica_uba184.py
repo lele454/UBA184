@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Genomica comparativa da ordem Lutacidiplasmatales: dados para a comparacao mina x solo.
-
-[1] Reune e deduplica as proteinas de todos os genomas HQ do censo.
-[2] Procura todos os KOs procarioticos do KOfam (parte demorada; retomavel).
-[3] Mede cada genoma: tamanho, GC, densidade codificante, aminoacidos.
-[4] Extrai as sequencias dos genes de metal, para conferir os sitios cataliticos.
-No fim gera um unico .zip para mandar ao Claude.
-
-Uso:
-    python3 ~/Downloads/genomica_uba184.py --cpu 4
 """
 import argparse
 import csv
