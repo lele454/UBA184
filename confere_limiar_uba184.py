@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Ausencia real ou so escore abaixo do limiar? Confere os genes associados a mina.
 
-[1] Refaz a busca dos genes associados sem limiar e guarda os 3 melhores escores por genoma.
-[2] Extrai as sequencias dos melhores candidatos.
-[3] Extrai a vizinhanca do gene pstB (6 genes de cada lado), onde as permeases PstC e PstA
-    deveriam estar.
-Usa os arquivos que o genomica_uba184.py ja deixou no HD. Nao baixa nada.
-
-Uso:
-    python3 ~/Downloads/confere_limiar_uba184.py --cpu 4
 """
 import argparse
 import os
