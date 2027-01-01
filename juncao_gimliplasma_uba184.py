@@ -1,42 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-juncao_gimliplasma_uba184.py
-
-Junta as duas especies de Gimliplasma que o ANI funde (JAJYEA01 sp021796385 e
-sp021832495, 96,53% de ANI com 78% de fracao alinhada) e refaz na sua maquina
-TODO o teste filogenetico de associacao dos genes com as minas, nas duas versoes:
-
-    81 especies (como esta hoje)  e  80 especies (com as duas juntas)
-
-Refaz tambem a verificacao de limiar dos KOs re-buscados, sob as duas regras de
-pontuacao (duvida = dado faltante; duvida = presente).
-
-Nada depende de resultado calculado fora daqui: o script le apenas os arquivos
-brutos das etapas anteriores e recalcula tudo.
-
-ENTRADAS (procuradas automaticamente dentro da pasta UBA184)
-    08_genomica/ko_hits.tsv.gz
-    08_genomica/genome_features.tsv
-    08_genomica/ko_names.tsv
-    09_limiar/scores.tsv
-    10_arvore_final/final.treefile
-    10_arvore_final/final_tips.tsv
-
-SAIDAS
-    14_juncao/teste_mina_81.tsv
-    14_juncao/teste_mina_80.tsv
-    14_juncao/comparacao_81_vs_80.tsv
-    14_juncao/verificacao_limiar_81.tsv
-    14_juncao/verificacao_limiar_80.tsv
-    14_juncao/juncao_gimliplasma_uba184.zip
-
-COMO RODAR
-    python3 juncao_gimliplasma_uba184.py
-
-Precisa so do numpy. O script e retomavel: se for interrompido, rode de novo e
-ele continua de onde parou (guarda o progresso em 14_juncao/.parcial/).
-"""
 
 import os, sys, re, csv, gzip, io, time, zipfile, math
 from collections import defaultdict, Counter
