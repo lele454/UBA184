@@ -1,43 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-genes_heme_uba184.py  -  o hemB de Gimliplasma e o mesmo gene, ou um paralogo?
-
-A topologia matou as duas explicacoes simples do rearranjo: um evento com
-reversao exata em Gloiniplasma, ou tres eventos independentes produzindo a
-MESMA adjacencia hemA-hemB. Quando as duas saidas sao implausiveis, a premissa
-costuma estar errada.
-
-A PREMISSA SOB SUSPEITA
-  Que o gene chamado hemB ao lado de hemA em Gimliplasma seja o ortologo do
-  hemB que ocupa a posicao ancestral nos demais. Se for um PARALOGO, nada se
-  moveu: uma copia antiga foi perdida e outra ficou noutro lugar, e o
-  "rearranjo" e um artefato de anotacao por KO, que nao distingue parologos.
-
-OS SEIS GENES, NAO SO O SUSPEITO
-  Rodo a arvore dos seis. Os que nao mudaram de posicao sao o controle: se
-  TODOS mostrarem Gimliplasma fora do lugar, o problema e da linhagem inteira
-  ou do metodo, nao daquele gene. Se so o hemB (e talvez o hemC) sair fora, a
-  parologia fica de pe. Sem esse controle a resposta nao vale nada.
-
-DUAS ETAPAS, A PRIMEIRA RAPIDA
-  1. identidade par a par a partir do alinhamento: para cada gene, o quanto
-     cada genero difere de Lutacidiplasma. Se o hemB de Gimliplasma for muito
-     mais divergente que o seu hemA, ja e sinal. Sai em segundos apos o MAFFT.
-  2. arvore de cada gene com IQ-TREE, e a monofilia de cada genero nela.
-     Demora; pule com --so-identidade.
-
-ENTRADAS
-    08_genomica/unique.faa, protein_map.tsv, ko_hits.tsv.gz, genome_features.tsv
-    10_arvore_final/final_tips.tsv
-
-SAIDAS
-    27_genes_heme/
-
-COMO RODAR
-    python3 genes_heme_uba184.py                  tudo
-    python3 genes_heme_uba184.py --so-identidade  so a etapa 1
-"""
 
 import os, sys, csv, gzip, glob, shutil, subprocess
 from collections import defaultdict, Counter
