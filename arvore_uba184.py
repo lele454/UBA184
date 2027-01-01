@@ -1,14 +1,4 @@
-#!/usr/bin/env python3
-"""Arvore das especies de Lutacidiplasmatales e contagem de transicoes de ambiente.
 
-1. Rechecagem de coxA: o limiar do KOfam deu zero hits, o que e suspeito.
-2. Um genoma HQ por especie + grupos externos da mesma classe (GTDB).
-3. GToTree (marcadores Archaea) -> IQ-TREE 3 (LG+F+I+G4, UFBoot e SH-aLRT).
-4. Numero minimo de mudancas de ambiente, contando so ramos bem sustentados.
-Pode ser interrompido e retomado.
-
-Uso:
-    python3 ~/Downloads/arvore_uba184.py
 """
 import argparse
 import csv
