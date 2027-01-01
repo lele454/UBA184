@@ -1,7 +1,8 @@
-# Lutacidiplasmatales — comparative genomics of an archaeal order from acid mine drainage
+# Comparative genomics of mine-dwelling archaea in the order Karupiplasmatales
+
 
 Analysis code for a comparative-genomics and taxonomy study of the archaeal
-order *Lutacidiplasmatales* (Thermoplasmatota; GTDB UBA184), based on 234
+order *Karupiplasmatales* (Thermoplasmatota; GTDB UBA184), based on 234
 high-quality genomes in 80 species, comparing the species recovered from acid
 mine drainage with those from soil, peat and other habitats.
 
