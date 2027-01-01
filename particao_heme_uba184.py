@@ -1,35 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-particao_heme_uba184.py  -  o locus do heme se partiu, ou o contig quebrou?
 
-Em Gimliplasma os seis genes estao sempre em tres contigs, no maximo tres no
-mesmo, em 36 de 40 genomas. Em Lutacidiplasma os seis ficam juntos. Falta
-decidir entre duas explicacoes.
-
-O TESTE QUE DECIDE: A BORDA
-  Se um sub-bloco termina na PONTA de um contig, a montagem pode ter cortado
-  ali e nao se pode concluir nada. Se ele termina no MEIO de um contig, com
-  dezenas de outros genes depois, entao aquele e o fim do agrupamento de
-  verdade: o gene seguinte existe, foi sequenciado, e nao e do heme.
-
-  Essa e a unica pergunta que separa biologia de montagem, e ela se responde
-  gene a gene. Nada mais no resultado anterior separa as duas: um corte de
-  contig tambem produz sub-blocos contiguos na ordem ancestral, entao olhar
-  se os grupos sao intervalos da ordem nao serve de teste.
-
-A CONSISTENCIA DA PARTICAO
-  Quebra de montagem e aleatoria: daria 6/0 num genoma, 5/1 noutro, 4/2
-  noutro. A mesma particao repetida em dezenas de genomas de qualidades
-  diferentes nao sai disso. O script conta quantas particoes distintas
-  existem por genero e o quanto a mais comum domina.
-
-SAIDAS
-    25_particao/
-
-COMO RODAR
-    python3 particao_heme_uba184.py
-"""
 
 import os, sys, csv, gzip
 from collections import defaultdict, Counter
