@@ -1,46 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-figura3_locus_heme.py  -  Figura 3 do artigo: o arranjo do locus do heme
 
-Uma linha por genero, na ordem da arvore, mostrando como os seis genes estao
-dispostos no genoma. O leitor ve hemA e hemB encostados numa linha e
-separados por dois genes noutra, e e isso que a figura existe para mostrar.
-
-POR QUE ESTA FUNCIONA E A DO NUO NAO FUNCIONOU
-  Aquela desenhava cinco arranjos identicos: documentava o metodo e nao
-  mostrava resultado. Esta e construida sobre um contraste que existe nos
-  dados, entao a diferenca entre as linhas E a figura.
-
-A COR CARREGA O ARGUMENTO
-  A cor de cada gene vem da sua posicao no arranjo ANCESTRAL, nao da sua
-  posicao na via. Assim a linha ancestral sai como um degrade da esquerda
-  para a direita, e as linhas rearranjadas aparecem com o degrade embaralhado.
-  Da para ver o rearranjo antes de ler qualquer rotulo.
-
-SEM SETAS, DE PROPOSITO
-  protein_map.tsv nao traz a fita, so a posicao. Desenhar setas apontando
-  todas para o mesmo lado afirmaria uma orientacao que eu nao medi, entao uso
-  caixas e a legenda diz que a fita nao esta representada.
-
-O QUE E DESENHADO
-  Para cada genero, o genoma representativo da particao dominante, escolhido
-  entre eles pelo maior N50 em genes. Os genes do heme sao caixas coloridas e
-  rotuladas; os genes entre eles, caixas cinza estreitas sem rotulo, para que
-  o espacamento seja o real. Blocos em contigs diferentes ou separados por
-  mais de GAP_MAX genes vem separados por //.
-
-ENTRADAS
-    08_genomica/protein_map.tsv, ko_hits.tsv.gz, genome_features.tsv
-    10_arvore_final/ a arvore e final_tips.tsv
-
-SAIDAS
-    20_figuras/figura3_locus_heme.pdf
-    20_figuras/.conferencia/figura3_locus_heme.png
-
-COMO RODAR
-    python3 figura3_locus_heme.py
-"""
 
 import os, sys, csv, gzip, glob
 from collections import defaultdict, Counter
