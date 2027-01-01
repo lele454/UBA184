@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Os clados se mantem quando a composicao e removida? Arvore com aminoacidos recodificados.
 
-O GC da ordem vai de cerca de 34% a 72%, e os dois modelos usados ate aqui sao estacionarios
-entre linhagens: nenhum corrige vies de composicao entre taxons. Recodificar os 20 aminoacidos
-em 6 classes apaga boa parte desse sinal. Se Duriniplasmataceae e o ramo de mina resistirem,
-eles nao sao artefato de composicao.
-
-Faz duas recodificacoes (Dayhoff-6 e SR-6), mede a heterogeneidade de composicao antes e depois
-e compara os clados nas quatro arvores. Precisa do arvore_final_uba184.py na mesma pasta.
-
-Uso:
-    python3 ~/Downloads/recodificacao_uba184.py --cpu 8
 """
 import argparse
 import csv
