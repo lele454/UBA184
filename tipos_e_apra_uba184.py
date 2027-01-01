@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Lutacidiplasmatales: leituras brutas dos genomas tipo, ausencias e arvore de AprA.
 
-[1] Genomas alternativos: por que cada genoma das 3 especies passa ou nao nos criterios.
-[2] Leituras brutas: runs ligados a cada genoma tipo (BioSample e GenBank -> ENA/SRA).
-[3] Ausencias: em genoma sem aprA ou dsrAB, ha homologo abaixo do limiar que se parece
-    mais com o alvo do que com os paralogos? Se ha, a ausencia e "duvidosa".
-[4] Arvore de AprA com referencias, para testar se os tipos A e B sao linhagens.
-Reaproveita os resultados do piloto. Pode ser interrompido e retomado.
-
-Uso:
-    python3 ~/Downloads/tipos_e_apra_uba184.py
-"""
 import argparse
 import csv
 import glob
