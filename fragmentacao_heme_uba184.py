@@ -1,42 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-fragmentacao_heme_uba184.py  -  Gimliplasma dispersou o locus, ou o MAG quebrou?
 
-As quatro Gimliplasma tem os seis genes do heme e nenhuma tem o bloco. Em
-Lutacidiplasma presenca e bloco andam juntos. Ou o locus se dispersou em
-Gimliplasma, ou os contigs dela sao curtos demais para mostrar um bloco de
-seis genes. O teste de sintenia exige mesmo contig, entao fragmentacao destroi
-bloco sem que nada de biologico tenha acontecido.
-
-O TESTE DECISIVO NAO E O N50
-  E em quantos contigs os genes caem. Se os seis estao em seis contigs
-  diferentes, foi a montagem. Se estao no mesmo contig e longe um do outro,
-  foi dispersao de verdade. Essa pergunta se responde genoma a genoma e nao
-  precisa de nenhuma estatistica.
-
-O CONTROLE PAREADO
-  Para cada genoma, o mesmo calculo de bloco sobre a ATP sintase do tipo A/V,
-  que e um operon conhecido e esta em praticamente todos. E o controle ideal
-  porque e o MESMO genoma e a MESMA montagem: se um genoma mostra o bloco da
-  ATP sintase e nao mostra o do heme, a montagem dele sabe mostrar operon, e a
-  ausencia do bloco do heme e biologia.
-
-  Um genoma que falha nos dois nao decide nada, e o script conta esses a
-  parte em vez de somar com os demais.
-
-N50 EM GENES
-  Nao tenho o comprimento dos contigs, so a posicao dos genes, entao calculo
-  o N50 contado em genes: o tamanho de contig, em numero de genes, tal que
-  metade dos genes do genoma esta em contigs daquele tamanho ou maiores. Para
-  sintenia e a escala que importa, mais do que o N50 em bases.
-
-SAIDAS
-    24_fragmentacao/
-
-COMO RODAR
-    python3 fragmentacao_heme_uba184.py
-"""
 
 import os, sys, csv, gzip, re
 from collections import defaultdict, Counter
