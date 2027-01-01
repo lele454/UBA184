@@ -1,32 +1,4 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-clado_rearranjo_uba184.py  -  o rearranjo do heme e um evento so?
 
-Tres generos tem hemA ao lado de hemB, adjacencia que nao existe em nenhum
-dos 97 genomas de Lutacidiplasma: JAJYEA01, JAJZYH01 e JAKATE01. Se os tres
-forem um clado, o rearranjo e UM evento herdado. Se estiverem espalhados pela
-arvore, sao varios eventos independentes, ou um evento seguido de reversoes.
-Sao frases diferentes na Discussao.
-
-O QUE DECIDE
-  Nao basta que os tres apareçam juntos: o clado minimo que os contem nao
-  pode trazer de brinde generos que mantem o arranjo ancestral. Se trouxer, o
-  rearranjo nao e sinapomorfia limpa, e o script diz isso em vez de arredondar
-  a favor.
-
-O QUE SAI
-  o clado minimo que contem os tres, seu suporte, quem mais esta dentro, a
-  monofilia de cada genero, e o grupo irmao.
-
-ENTRADAS
-    10_arvore_final/ a arvore e final_tips.tsv
-
-SAIDAS
-    26_clado/
-
-COMO RODAR
-    python3 clado_rearranjo_uba184.py
 """
 
 import os, sys, csv, glob
