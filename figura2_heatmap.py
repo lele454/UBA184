@@ -1,55 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-figura2_heatmap.py  -  Figura 2 do artigo
 
-Presenca dos 21 genes robustos em cada uma das 80 especies, as especies
-ordenadas por hábitat. O que se ve e o bloco: as especies de mina tem a via do
-heme e as demais nao, e da para ver quais especies fogem do bloco.
-
-POR QUE HEATMAP E NAO BARRA
-  Prevalencia por grupo e uma media, e media esconde quais especies tem o gene.
-  As versoes anteriores, com quatro grupos e depois com dois, mostravam a mesma
-  media de formas diferentes. O heatmap mostra cada especie, e com ela a
-  heterogeneidade dentro de cada habitat, que e o que decide se o padrao e um
-  bloco limpo ou um punhado de excecoes.
-
-TRES ESTADOS, NAO DOIS
-  Razao entre a pontuacao do melhor acerto e o limiar do KO: presente >= 1,
-  duvida de 0,5 a 1, ausente abaixo de 0,5. A especie fica com o estado da
-  maioria dos seus genomas; empate conta como duvida. A duvida e um estado
-  proprio na figura porque e ela que carrega metade dos resultados deste
-  artigo: o fosfato e a Nuo vivem nessa faixa.
-
-AS DUAS FAIXAS DE CIMA
-  habitat, em blocos contiguos, e se a especie e ou nao do genero mais rico
-  (Lutacidiplasma). A segunda existe porque Lutacidiplasma e o unico genero em
-  que o habitat varia: dentro de cada bloco de habitat da para comparar as
-  Lutacidiplasma com as demais, que e o contraste em que o habitat muda sem o
-  genero mudar.
-
-AS LINHAS VERTICAIS
-  Grossas separam habitat; finas separam genero dentro de cada habitat. As
-  finas respondem a pergunta que o revisor faz olhando o mosaico do solo: as
-  especies de solo que tem a via do heme sao de um genero so, ou estao
-  espalhadas?
-
-SEM TEXTO SOBRE OS DADOS
-  Nada escrito dentro das celulas; a chave de cores fica embaixo e o resto vai
-  na legenda do manuscrito.
-
-ENTRADAS
-    14_juncao/verificacao_limiar_80.tsv     de onde saem os 21 genes
-    09_limiar/scores.tsv                    razoes da re-busca sem limiar
-    08_genomica/ko_hits.tsv.gz, ko_names.tsv, genome_features.tsv
-    10_arvore_final/final_tips.tsv
-
-SAIDAS
-    20_figuras/figura2_heatmap.pdf                o entregavel, vetorial
-    20_figuras/.conferencia/figura2_heatmap.png   copia de trabalho
-
-COMO RODAR
-    python3 figura2_heatmap.py
 """
 
 import os, sys, csv, gzip, re
