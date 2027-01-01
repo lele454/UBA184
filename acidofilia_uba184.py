@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""As arqueias de mina sao acidofilas? Tres evidencias independentes.
 
-[1] pH medido nas amostras de onde sairam os genomas (BioSample).
-[2] pH otimo previsto pelo genoma (GenomeSPOT), com arqueias cultivadas de pH conhecido
-    como controle. Se os controles nao se separarem, a previsao e descartada.
-[3] Genes ligados a acidez e metais (KOfam): os 5 generos contra os parentes.
-Na primeira vez cria um ambiente proprio em ~/.genomespot (Python 3.11).
-Pode ser interrompido e retomado.
-
-Uso:
-    python3 ~/Downloads/acidofilia_uba184.py
 """
 import argparse
 import csv
