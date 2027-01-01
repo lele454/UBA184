@@ -1,45 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-perfil_metabolico_uba184.py
-
-Levanta o perfil metabolico e de locomocao dos Lutacidiplasmatales a partir da
-tabela de KOs que a etapa 08 ja gerou. Nao ha calculo novo nem simulacao: e
-consulta, e roda em segundos.
-
-Responde: o que respiram, como obtem carbono e energia, se tem arquelo e
-quimiotaxia, e quais marcadores-chave estao ausentes e merecem re-busca sem
-limiar.
-
-Duas salvaguardas, porque esta analise vive de identificadores de KO:
-
-1. Cada sistema e levantado de DUAS formas - por uma lista de KOs escolhida a
-   mao e por busca de palavra-chave nas definicoes do KOfam. A segunda pega o
-   que a primeira perdeu por engano de identificador.
-2. Todo KO da lista a mao que nao exista no conjunto do KOfam e denunciado em
-   KOS_INEXISTENTES, para voce nao tomar um erro de digitacao por ausencia
-   biologica.
-
-A tabela de KOs so guarda acertos ACIMA do limiar do KOfam. Como as permeases
-do Pst mostraram, uma ausencia ai pode ser uma copia divergente. Por isso o
-script escreve tambem a lista dos marcadores ausentes, pronta para a re-busca
-sem limiar.
-
-ENTRADAS (procuradas dentro da pasta UBA184)
-    08_genomica/ko_hits.tsv.gz
-    08_genomica/genome_features.tsv
-    08_genomica/ko_names.tsv
-    10_arvore_final/final_tips.tsv
-
-SAIDAS em 15_perfil/
-    ko_por_especie.tsv          presenca de cada KO relevante em cada especie
-    sistemas_por_genero.tsv     cada sistema, gene a gene, por genero
-    vias_completude.tsv         quantos passos de cada via estao presentes
-    ausencias_a_conferir.tsv    marcadores ausentes, para re-busca sem limiar
-    perfil_metabolico_uba184.zip
-
-COMO RODAR
-    python3 perfil_metabolico_uba184.py
 """
 
 import os, sys, csv, gzip, zipfile, re
