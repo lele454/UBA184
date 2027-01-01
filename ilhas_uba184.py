@@ -1,16 +1,4 @@
-#!/usr/bin/env python3
-"""Os genes de metal estao em ilhas genomicas? Quatro sinais, com controles.
 
-Para cada copia de um gene-alvo mede:
-  [1] posicao no contig e distancia da borda (um gene na borda nao diz nada);
-  [2] GC do gene e da janela de 10 genes, contra a distribuicao do proprio genoma;
-  [3] genes de mobilidade (transposase, integrase, fago) a ate 5 genes de distancia;
-  [4] conservacao da vizinhanca entre generos (gene antigo mantem os vizinhos).
-Compara os genes de metal com os de acidez/enxofre e com proteinas ribossomais,
-que sao o controle de heranca vertical. Usa o que o genomica_uba184.py deixou no HD.
-
-Uso:
-    python3 ~/Downloads/ilhas_uba184.py --cpu 4
 """
 import argparse
 import csv
