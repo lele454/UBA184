@@ -1,52 +1,5 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-completude_uba184.py  -  o mosaico e biologia ou e completude de MAG?
 
-Todos os genomas sao >= 90% completos, mas 90% quer dizer que cerca de 10% dos
-genes faltam por construcao. Um revisor vai perguntar se as 26 especies de mina
-tem a via do heme porque a tem, ou porque seus MAGs sao mais completos. Este
-script responde.
 
-O QUE RODA SEMPRE (segundos)
-  1. completude, contaminacao e tamanho por grupo de habitat, por genoma e por
-     especie, com teste de permutacao
-  2. riqueza total de KOs por especie em cada grupo            <- o decisivo
-  3. correlacao entre a completude da especie e quantos dos 21 genes ela tem
-  4. diferenca mina-resto dos 21 genes DENTRO de tercis de completude
-  5. dentro de Lutacidiplasma: completude de mina contra nao-mina, e a via do
-     heme nas duas
-
-  O item 2 e o que fecha a questao. Se a completude explicasse o resultado, as
-  especies de mina teriam mais genes EM GERAL. Se a riqueza total for igual e
-  ainda assim o heme for exclusivo das minas, a completude nao serve de
-  explicacao. O item 4 testa o mesmo de frente: se a diferenca aparece dentro
-  de cada tercil de completude, ela nao vem da completude.
-
-  Ha ainda um controle que nao precisa de conta nenhuma: tres dos 21 genes vao
-  na direcao contraria, mais comuns fora das minas. Um vies de completude a
-  favor da mina produz artefato numa direcao so, nunca nas duas.
-
-O QUE RODA COM --refaz-teste (minutos)
-  6. recalcula o estado de cada especie usando SO os genomas >= 95% completos e
-     refaz o teste filogenetico inteiro sobre esse subconjunto.
-     Antes disso roda um CONTROLE POSITIVO: o mesmo codigo, no conjunto
-     completo, tem de reproduzir os genes robustos ja conhecidos. Se nao
-     reproduzir, o script para e diz que a reimplementacao discorda da
-     original, em vez de entregar um numero errado com cara de certo.
-
-ENTRADAS
-    08_genomica/genome_features.tsv, ko_hits.tsv.gz
-    09_limiar/scores.tsv
-    10_arvore_final/final_tips.tsv e a arvore
-    14_juncao/verificacao_limiar_80.tsv
-
-SAIDAS
-    22_completude/  tabelas de tudo acima
-
-COMO RODAR
-    python3 completude_uba184.py                 so o barato
-    python3 completude_uba184.py --refaz-teste   com o teste filogenetico
 """
 
 import os, sys, csv, gzip, glob, math, random, re
