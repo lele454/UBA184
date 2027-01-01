@@ -1,41 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-desempate_perfil_uba184.py
 
-Decide se cada acerto "em duvida" da re-busca e uma copia divergente do gene
-procurado ou apenas homologia distante de outra familia.
-
-O problema: a etapa 08 atribui UM KO por proteina, o de melhor pontuacao, e a
-re-busca sem limiar nao faz essa arbitragem. Entao uma proteina cujo lugar
-verdadeiro e outro KO aparece como "duvida" do KO procurado. Em superfamilias
-- complexo I, oxidases heme-cobre, hidrogenases - isso infla a duvida.
-
-O desempate, para cada proteina com acerto duvidoso:
-
-  ja foi atribuida a OUTRO KO acima do limiar  ->  homologia distante, sai da conta
-  nao foi atribuida a KO nenhum                ->  candidata a versao divergente
-
-A segunda categoria e a unica que sustenta a afirmacao de "versao divergente",
-e e a que merece arvore de gene depois, como foi feito com pstC e pstA.
-
-Usa o .tbl que a re-busca ja deixou em 16_confere_perfil/.parcial/, entao roda
-em segundos e nao chama o hmmsearch de novo.
-
-COM --completo, faz tambem o passo caro: pega as proteinas candidatas (as sem
-atribuicao) e as compara com o KOfam INTEIRO, para dizer contra qual perfil
-cada uma pontua melhor. So assim se sabe que nenhum decimo KO, fora da nossa
-lista, explica melhor a proteina. Leva de 10 a 40 minutos.
-
-COMO RODAR
-    python3 desempate_perfil_uba184.py
-    python3 desempate_perfil_uba184.py --completo
-    python3 desempate_perfil_uba184.py --kofam /caminho/do/kofam
-
-SAIDAS em 17_desempate/
-    duvidas_por_proteina.tsv    cada acerto duvidoso e seu veredito
-    revisao_por_ko.tsv          a contagem por especie, antes e depois do desempate
-    melhor_ko_das_candidatas.tsv  (so com --completo)
 """
 
 import os, sys, csv, gzip, glob, zipfile, shutil, subprocess
