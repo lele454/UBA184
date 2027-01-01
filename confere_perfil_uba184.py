@@ -1,32 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-confere_perfil_uba184.py  (versao corrigida)
 
-Conserta tres defeitos da versao anterior:
-
-1. CATALOGO. A busca por um arquivo chamado ko_list achava o primeiro que
-   aparecesse - inclusive um subconjunto de 76 KOs de outro projeto. Agora
-   todos os candidatos sao listados com o tamanho, e so e aceito um catalogo
-   com pelo menos MIN_CATALOGO entradas.
-
-2. MAPA DE PROTEINAS. O protein_map.tsv e genoma / proteina / id_unico, sem
-   cabecalho. A versao anterior lia na ordem trocada e ainda descartava a
-   primeira linha de dados, o que fazia todo acerto do hmmsearch ser jogado
-   fora em silencio. Agora o mapa e montado nas duas direcoes, e o nome que
-   vier do hmmsearch e procurado em ambas.
-
-3. CONTROLE POSITIVO. Um gene presente em 64 especies voltou como ausente e
-   isso virou tabela. Agora, antes de escrever qualquer coisa, a re-busca tem
-   de recuperar os genes que ja eram conhecidos acima do limiar. Se nao
-   recuperar, o script PARA e diz que o mapeamento esta errado.
-
-COMO RODAR
-    python3 confere_perfil_uba184.py
-    python3 confere_perfil_uba184.py --kofam /caminho/do/kofam
-
-A pasta do KOfam deve ter o ko_list e a pasta profiles dentro.
-Apaga o cache da busca antiga sozinho quando o conjunto de perfis muda.
 """
 
 import os, sys, csv, gzip, re, zipfile, subprocess, shutil, glob
