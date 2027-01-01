@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""AAI entre as 81 especies de Lutacidiplasmatales e limites de genero.
 
-AAI = identidade media dos melhores hits reciprocos (>=30% de identidade, >=70% da
-proteina alinhada, E <= 1e-3), com o DIAMOND. Genero = clado da arvore cujos dois lados
-tem AAI media acima do corte. Mostra 65, 70 (corte de Sheridan 2022) e 75%, compara com
-o GTDB e conta quantos generos teriam uma especie com genoma apto a tipo.
-
-Uso:
-    python3 ~/Downloads/aai_uba184.py
 """
 import argparse
 import csv
