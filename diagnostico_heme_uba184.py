@@ -1,33 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-diagnostico_heme_uba184.py  -  conserta dois erros do teste anterior
 
-NAO recalcula nada: le as arvores e os blastp que genes_heme_uba184.py ja
-deixou em 27_genes_heme.
-
-ERRO 1  monofilia em arvore nao enraizada
-  Arvore de gene do IQ-TREE nao tem raiz; a que esta escrita no arquivo e
-  arbitraria. Testar "este genero e um clado" nessa raiz e errado: o teste
-  certo e CLA, isto e, o grupo ou o seu complemento aparece como clado. Um
-  genero perfeitamente coeso sai parafiletico se a raiz arbitraria cair
-  dentro dele, e isso atinge mais o maior genero, que e Lutacidiplasma.
-
-ERRO 2  mediana cega a bimodalidade
-  Se metade das copias de um gene fosse ortologa a 60% e a outra metade
-  paraloga a 35%, a mediana daria uns 54% e eu leria como "sem parologia".
-  54% e o valor que Gimliplasma deu em hemB. Entao aqui saem os quartis e o
-  maior salto na distribuicao ordenada, que e o que denuncia duas nuvens.
-
-E O QUE FALTAVA
-  Quando um genero nao e cla, quantas pecas ele forma e de que tamanho. Uma
-  ponta solta entre 40 nao e parologia, e ruido. Vinte contra vinte e.
-
-SAIDAS
-    27_genes_heme/diagnostico_*.tsv
-
-COMO RODAR
-    python3 diagnostico_heme_uba184.py
 """
 
 import os, sys, csv, glob
