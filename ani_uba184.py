@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""ANI entre todos os genomas HQ de Lutacidiplasmatales (skani).
 
-Para cada uma das 5 especies do artigo: ANI do genoma-tipo com os genomas da mesma especie e
-com a especie mais proxima. Confere tambem as outras especies da ordem.
-Usa os genomas que ja estao no HD. Pode rodar junto com a arvore.
-
-Uso:
-    python3 ~/Downloads/ani_uba184.py --cpu 2
 """
 import argparse
 import csv
