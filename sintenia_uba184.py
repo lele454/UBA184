@@ -1,33 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-sintenia_uba184.py  (segunda versao)
-
-Mesmo teste de sintenia da primeira versao, com tres acrescimos:
-
-1. POSICAO DOS AGLOMERADOS. Agora sai o gene inicial e o final de cada
-   aglomerado, nao so o span. Sem isso nao da para medir a distancia entre
-   dois aglomerados no mesmo contig.
-
-2. DISTANCIA ENTRE O COMPLEXO I E A HIDROGENASE-4. Nos genomas em que os dois
-   dividem contig, quantos genes os separam. Se forem vizinhos, nao sao dois
-   complexos: sao um so, uma hidrogenase de membrana, e o nome muda no artigo.
-
-3. PAR ADJACENTE, e nao so aglomerado de 3. Conjuntos em que apenas duas
-   subunidades tem algum acerto - a citocromo c oxidase aa3, o citocromo bd -
-   nunca poderiam atingir o corte de 3 subunidades. Para eles conta a
-   adjacencia do par, e o resumo agora traz as duas contagens, com o genero de
-   cada genoma em que o par aparece.
-
-4. GENES DO ARQUELO POR GENERO, para dizer com nome e sobrenome quais
-   linhagens mantem filamento e motor.
-
-As salvaguardas continuam: nulo por permutacao, a ATP sintase A/V como
-controle positivo e genes dispersos como controle negativo.
-
-COMO RODAR
-    python3 sintenia_uba184.py
-"""
 
 import os, sys, csv, gzip, zipfile, random
 from collections import defaultdict, Counter
