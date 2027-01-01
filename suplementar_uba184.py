@@ -1,33 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-suplementar_uba184.py  -  monta as tabelas suplementares do artigo
 
-As analises deixaram TSVs espalhados de 08_genomica a 27_genes_heme. Isto
-junta, numera, legenda e escreve um unico lugar para anexar a submissao.
 
-O QUE ELE NAO FAZ
-  Nao inventa tabela que nao existe. Cada item tem padroes de nome; o que nao
-  for encontrado sai na lista de FALTANDO, com os padroes procurados, para
-  voce me dizer o nome certo. Uma suplementar com uma tabela faltando e um
-  problema; uma com uma tabela errada e pior.
-
-  Tambem nao monta a tabela dos taxa descritos (genoma-tipo, etimologia,
-  protologo). Aquilo e texto de nomenclatura, nao despejo de dados, e tem de
-  ser escrito a mao.
-
-S1 E MONTADA, NAO COPIADA
-  Junta genome_features, final_tips e os metadados de BioSample num quadro so
-  por genoma, que e o que um revisor abre primeiro.
-
-SAIDAS
-    28_suplementar/Table_S*.tsv        uma por item
-    28_suplementar/SUPPLEMENTARY.md    as legendas, em ingles, para colar
-    28_suplementar/Supplementary_Tables.xlsx   se houver openpyxl
-
-COMO RODAR
-    python3 suplementar_uba184.py
-"""
 
 import os, sys, csv, glob, shutil
 from collections import defaultdict, OrderedDict
