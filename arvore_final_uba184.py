@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Arvores finais de Lutacidiplasmatales: a da ordem e as de quatro genes.
 
-1. Genomas da arvore anterior, com os genomas-tipo das 5 especies do artigo.
-2. Arvores de PstC, PstA, Acr3 e da bomba de protons: as versoes divergentes de generos
-   diferentes ficam juntas?
-3. Arvore da ordem: GToTree (marcadores Archaea) e IQ-TREE, UFBoot e SH-aLRT.
-4. Segunda arvore da ordem com modelo de mistura (C20, PMSF), para os ramos profundos.
-Todo o resultado sai no terminal, no RESUMO.
-Pode ser interrompido e retomado. Precisa do arvore_uba184.py na mesma pasta.
-
-Uso:
-    python3 ~/Downloads/arvore_final_uba184.py --cpu 4
 """
 import argparse
 import csv
